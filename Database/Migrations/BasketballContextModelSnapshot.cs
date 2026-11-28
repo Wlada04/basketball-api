@@ -48,6 +48,32 @@ namespace Database.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Arena");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Capacity = 19250,
+                            City = "Athens",
+                            Country = "Greece",
+                            Name = "Telekom Center Athens"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Capacity = 20200,
+                            City = "Belgrade",
+                            Country = "Serbia",
+                            Name = "Belgrade Arena"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Capacity = 15600,
+                            City = "Valencia",
+                            Country = "Spain",
+                            Name = "Roig Arena"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Club", b =>
@@ -73,6 +99,36 @@ namespace Database.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Club");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            City = "Athens",
+                            Country = "Greece",
+                            Name = "Panathinaikos"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            City = "Belgrade",
+                            Country = "Serbia",
+                            Name = "Partizan"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            City = "Belgrade",
+                            Country = "Serbia",
+                            Name = "Crvena Zvezda"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            City = "Valencia",
+                            Country = "Spain",
+                            Name = "Valencia"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Game", b =>
@@ -118,6 +174,56 @@ namespace Database.Migrations
                     b.HasIndex("SeasonId");
 
                     b.ToTable("Game");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ArenaId = 2,
+                            Attendance = 20073,
+                            AwayClubId = 1,
+                            AwayClubScore = 72,
+                            DateTime = new DateTime(2026, 10, 13, 20, 30, 0, 0, DateTimeKind.Unspecified),
+                            HomeClubId = 2,
+                            HomeClubScore = 55,
+                            SeasonId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ArenaId = 2,
+                            Attendance = 13956,
+                            AwayClubId = 4,
+                            AwayClubScore = 76,
+                            DateTime = new DateTime(2026, 11, 17, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            HomeClubId = 2,
+                            HomeClubScore = 64,
+                            SeasonId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ArenaId = 2,
+                            Attendance = 19102,
+                            AwayClubId = 3,
+                            AwayClubScore = 82,
+                            DateTime = new DateTime(2026, 10, 22, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            HomeClubId = 2,
+                            HomeClubScore = 85,
+                            SeasonId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ArenaId = 3,
+                            Attendance = 14310,
+                            AwayClubId = 1,
+                            AwayClubScore = 86,
+                            DateTime = new DateTime(2026, 11, 24, 20, 30, 0, 0, DateTimeKind.Unspecified),
+                            HomeClubId = 4,
+                            HomeClubScore = 83,
+                            SeasonId = 1
+                        });
                 });
 
             modelBuilder.Entity("Domain.League", b =>
@@ -128,10 +234,6 @@ namespace Database.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Country")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -139,9 +241,22 @@ namespace Database.Migrations
                     b.Property<int>("NumberOfClubs")
                         .HasColumnType("int");
 
+                    b.Property<string>("Region")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.ToTable("League");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Euroleague",
+                            NumberOfClubs = 20,
+                            Region = "Europe"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Participation", b =>
@@ -163,6 +278,36 @@ namespace Database.Migrations
                     b.HasIndex("ClubId");
 
                     b.ToTable("Participations");
+
+                    b.HasData(
+                        new
+                        {
+                            SeasonId = 1,
+                            ClubId = 1,
+                            Losses = 0,
+                            Wins = 2
+                        },
+                        new
+                        {
+                            SeasonId = 1,
+                            ClubId = 2,
+                            Losses = 2,
+                            Wins = 1
+                        },
+                        new
+                        {
+                            SeasonId = 1,
+                            ClubId = 3,
+                            Losses = 1,
+                            Wins = 0
+                        },
+                        new
+                        {
+                            SeasonId = 1,
+                            ClubId = 4,
+                            Losses = 1,
+                            Wins = 1
+                        });
                 });
 
             modelBuilder.Entity("Domain.Season", b =>
@@ -189,6 +334,14 @@ namespace Database.Migrations
                     b.ToTable("Season", t =>
                         {
                             t.HasCheckConstraint("CK_Season_Period", "LEN(Period) = 9 AND Period LIKE '[0-9][0-9][0-9][0-9]/[0-9][0-9][0-9][0-9]'");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            LeagueId = 1,
+                            Period = "2026/2027"
                         });
                 });
 

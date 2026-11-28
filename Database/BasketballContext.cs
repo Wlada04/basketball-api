@@ -27,6 +27,8 @@ namespace Database
             modelBuilder.Entity<Season>().ToTable(t => t.HasCheckConstraint(
                 "CK_Season_Period",
                 "LEN(Period) = 9 AND Period LIKE '[0-9][0-9][0-9][0-9]/[0-9][0-9][0-9][0-9]'"));
+
+            BasketballSeeder.Seed(modelBuilder);
         }
     }
 }
