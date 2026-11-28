@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Database/Database.csproj" Id="416fe73d-d926-4f9c-908e-933eda209269" />
   <Project Path="Domain/Domain.csproj" />
 </Solution>

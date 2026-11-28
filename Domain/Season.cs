@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace Domain
@@ -7,6 +8,8 @@ namespace Domain
     public class Season
     {
         public int Id { get; set; }
+        [MaxLength(9)]
+        [RegularExpression(@"^[0-9]{4}/[0-9]{4}$")]
         public String Period { get; set; } = String.Empty;
         public int LeagueId { get; set; }
         public League League { get; set; }
