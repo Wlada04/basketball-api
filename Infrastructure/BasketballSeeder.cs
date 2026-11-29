@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using Domain;
 
-namespace Database
+namespace Infrastructure
 {
     public class BasketballSeeder
     {

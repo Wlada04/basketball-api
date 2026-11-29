@@ -9,7 +9,7 @@ namespace Infrastructure
         public DbSet<Club> Club { get; set; }
         public DbSet<Game> Game { get; set; }
         public DbSet<League> League { get; set; }
-        public DbSet<Participation> Participations { get; set; }
+        public DbSet<Participation> Participation { get; set; }
         public DbSet<Season> Season { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
