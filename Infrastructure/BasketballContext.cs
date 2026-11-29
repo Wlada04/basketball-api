@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Domain;
 
-namespace Database
+namespace Infrastructure
 {
     public class BasketballContext:DbContext
     {

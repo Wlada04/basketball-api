@@ -1,4 +1,4 @@
-﻿using Database;
+﻿using Infrastructure;
 using MediatR;
 
 namespace Application.Arenas.Queries

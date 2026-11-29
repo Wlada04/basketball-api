@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Clubs\Commands\" />
     <Folder Include="Clubs\Queries\" />
     <Folder Include="Games\Commands\" />
     <Folder Include="Games\Queries\" />

@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using Domain;
-using Database;
+using Infrastructure;
 
 
 namespace Application.Arenas.Commands
