@@ -350,7 +350,7 @@ namespace Database.Migrations
                     b.HasOne("Domain.Arena", "Arena")
                         .WithMany("Games")
                         .HasForeignKey("ArenaId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Domain.Club", "AwayClub")
@@ -368,7 +368,7 @@ namespace Database.Migrations
                     b.HasOne("Domain.Season", "Season")
                         .WithMany("Games")
                         .HasForeignKey("SeasonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Arena");
@@ -404,7 +404,7 @@ namespace Database.Migrations
                     b.HasOne("Domain.League", "League")
                         .WithMany("Seasons")
                         .HasForeignKey("LeagueId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("League");

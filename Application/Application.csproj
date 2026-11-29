@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Clubs\Commands\" />
+    <Folder Include="Clubs\Queries\" />
+    <Folder Include="Games\Commands\" />
+    <Folder Include="Games\Queries\" />
+    <Folder Include="Leagues\Commands\" />
+    <Folder Include="Leagues\Queries\" />
+    <Folder Include="Participations\Commands\" />
+    <Folder Include="Participations\Queries\" />
+    <Folder Include="Seasons\Commands\" />
+    <Folder Include="Seasons\Queries\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="15.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+    <ProjectReference Include="..\Domain\Domain.csproj" />
+  </ItemGroup>
+
+</Project>

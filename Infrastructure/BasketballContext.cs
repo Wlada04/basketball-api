@@ -20,9 +20,14 @@ namespace Database
         {
             modelBuilder.Entity<Game>().HasOne(g => g.HomeClub).WithMany(c => c.HomeGames).HasForeignKey(g => g.HomeClubId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Game>().HasOne(g => g.AwayClub).WithMany(c => c.AwayGames).HasForeignKey(g => g.AwayClubId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Game>().HasOne(g => g.Arena).WithMany(a => a.Games).HasForeignKey(g => g.ArenaId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Game>().HasOne(g => g.Season).WithMany(s => s.Games).HasForeignKey(g => g.SeasonId).OnDelete(DeleteBehavior.Restrict);
+
+
 
             modelBuilder.Entity<Participation>().HasKey(p => new { p.SeasonId, p.ClubId });
 
+            modelBuilder.Entity<Season>().HasOne(s => s.League).WithMany(l => l.Seasons).HasForeignKey(s => s.LeagueId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Season>().HasIndex(s => new { s.LeagueId, s.Period }).IsUnique();
             modelBuilder.Entity<Season>().ToTable(t => t.HasCheckConstraint(
                 "CK_Season_Period",
