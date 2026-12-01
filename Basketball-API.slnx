@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Application/Application.csproj" Id="7d5e5fad-73b8-41f3-adcc-3be783d22e27" />
-  <Project Path="Infrastructure/Infrastructure.csproj" Id="416fe73d-d926-4f9c-908e-933eda209269" />
   <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" Id="416fe73d-d926-4f9c-908e-933eda209269" />
+  <Project Path="RestWebApi/RestWebApi.csproj" Id="7e04a974-509d-41e5-a794-5e4dce2c1ae2" />
 </Solution>
