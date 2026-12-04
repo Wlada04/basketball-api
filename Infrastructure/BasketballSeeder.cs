@@ -74,7 +74,7 @@ namespace Infrastructure
                     Id = 1,
                     Name = "Euroleague",
                     Region = "Europe",
-                    NumberOfClubs = 20,
+                    MaxNumberOfClubs = 20,
                 }
             );
 

@@ -42,15 +42,6 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
-        [HttpPatch("{id:int}")]
-        public async Task<IActionResult> UpdateSeason([FromRoute] int id, [FromBody] UpdateSeasonCommand command, CancellationToken cancellationToken)
-        {
-            command.Id = id;
-
-            await sender.Send(command, cancellationToken);
-            return NoContent();
-        }
-
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteSeason([FromRoute] int id, CancellationToken cancellationToken)
         {

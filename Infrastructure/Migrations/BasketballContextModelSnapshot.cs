@@ -35,19 +35,25 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("City")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Country")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Arena");
+                    b.ToTable("Arena", t =>
+                        {
+                            t.HasCheckConstraint("CK_Arena_Capacity", "Capacity > 0");
+                        });
 
                     b.HasData(
                         new
@@ -86,15 +92,18 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("City")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Country")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
@@ -173,7 +182,10 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("SeasonId");
 
-                    b.ToTable("Game");
+                    b.ToTable("Game", t =>
+                        {
+                            t.HasCheckConstraint("CK_Game_Values", "HomeClubScore >= 0 AND AwayClubScore >=0 AND HomeClubScore<>AwayClubScore AND HomeClubId<>AwayClubId AND Attendance>=0");
+                        });
 
                     b.HasData(
                         new
@@ -234,27 +246,32 @@ namespace Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("MaxNumberOfClubs")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("NumberOfClubs")
-                        .HasColumnType("int");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Region")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("League");
+                    b.ToTable("League", t =>
+                        {
+                            t.HasCheckConstraint("CK_League_MaxNumberOfClubs", "MaxNumberOfClubs >= 2");
+                        });
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            MaxNumberOfClubs = 20,
                             Name = "Euroleague",
-                            NumberOfClubs = 20,
                             Region = "Europe"
                         });
                 });
@@ -277,7 +294,10 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("ClubId");
 
-                    b.ToTable("Participation");
+                    b.ToTable("Participation", t =>
+                        {
+                            t.HasCheckConstraint("CK_Participation_Values", "Wins>=0 AND Losses>=0");
+                        });
 
                     b.HasData(
                         new

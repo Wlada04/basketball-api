@@ -18,7 +18,7 @@ namespace Application.Leagues.Queries
         }
         public async Task<List<LeagueDto>> Handle(GetLeaguesQuery request, CancellationToken cancellationToken)
         {
-            var leagues = await context.League.Select(l => new LeagueDto(l.Id, l.Name, l.Region, l.NumberOfClubs)).ToListAsync(cancellationToken);
+            var leagues = await context.League.Select(l => new LeagueDto(l.Id, l.Name, l.Region, l.MaxNumberOfClubs)).ToListAsync(cancellationToken);
             return leagues; 
         }
     }

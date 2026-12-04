@@ -4,9 +4,9 @@ namespace Domain
     public class League
     {
         public int Id { get; set; }
-        public String Name { get; set; } = String.Empty;
-        public String Region { get; set; } = String.Empty;
-        public int NumberOfClubs { get; set; }
-        public List<Season> Seasons { get; set; } = new();
+        public required String Name { get; set; } 
+        public required String Region { get; set; } 
+        public required int MaxNumberOfClubs { get; set; }
+        public List<Season> Seasons { get; set; } = [];
     }
 }

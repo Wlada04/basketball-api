@@ -1,6 +1,7 @@
 ﻿using Application.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using FluentValidation;
 
 namespace RestWebApi.ExceptionHandeling
 {
@@ -21,7 +22,18 @@ namespace RestWebApi.ExceptionHandeling
                 problemDetails.Title = "Conflict";
                 problemDetails.Status = StatusCodes.Status409Conflict;
                 problemDetails.Detail = conflictException.Message;
-            } 
+            }
+            else if (exception is ValidationException validationException) {
+                problemDetails.Title = "Validation failed";
+                problemDetails.Status = StatusCodes.Status400BadRequest;
+                problemDetails.Detail = "One or more validation errors occurred.";
+
+                problemDetails.Extensions["errors"] = validationException.Errors
+                    .GroupBy(e => e.PropertyName)
+                    .ToDictionary(
+                        g => g.Key,
+                        g => g.Select(e => e.ErrorMessage).ToArray());
+            }
             else
             {
                 problemDetails.Title = "Internal Server Error";

@@ -18,21 +18,37 @@ namespace Infrastructure
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Arena>().Property(a => a.Name).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<Arena>().Property(a => a.Country).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<Arena>().Property(a => a.City).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<Arena>().ToTable(t => t.HasCheckConstraint("CK_Arena_Capacity", "Capacity > 0"));
+
+            modelBuilder.Entity<Club>().Property(c => c.Name).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<Club>().Property(c => c.Country).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<Club>().Property(c => c.City).IsRequired().HasMaxLength(50);
+
+
             modelBuilder.Entity<Game>().HasOne(g => g.HomeClub).WithMany(c => c.HomeGames).HasForeignKey(g => g.HomeClubId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Game>().HasOne(g => g.AwayClub).WithMany(c => c.AwayGames).HasForeignKey(g => g.AwayClubId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Game>().HasOne(g => g.Arena).WithMany(a => a.Games).HasForeignKey(g => g.ArenaId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Game>().HasOne(g => g.Season).WithMany(s => s.Games).HasForeignKey(g => g.SeasonId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Game>().ToTable(t => t.HasCheckConstraint("CK_Game_Values",
+                  "HomeClubScore >= 0 AND AwayClubScore >=0 AND HomeClubScore<>AwayClubScore AND HomeClubId<>AwayClubId AND Attendance>=0"
+              ));
 
-
+            modelBuilder.Entity<League>().Property(l => l.Name).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<League>().Property(l => l.Region).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<League>().ToTable(t => t.HasCheckConstraint("CK_League_MaxNumberOfClubs", "MaxNumberOfClubs >= 2"));
 
             modelBuilder.Entity<Participation>().HasKey(p => new { p.SeasonId, p.ClubId });
+            modelBuilder.Entity<Participation>().ToTable(t => t.HasCheckConstraint("CK_Participation_Values", "Wins>=0 AND Losses>=0"));
 
             modelBuilder.Entity<Season>().HasOne(s => s.League).WithMany(l => l.Seasons).HasForeignKey(s => s.LeagueId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Season>().HasIndex(s => new { s.LeagueId, s.Period }).IsUnique();
             modelBuilder.Entity<Season>().ToTable(t => t.HasCheckConstraint(
                 "CK_Season_Period",
                 "LEN(Period) = 9 AND Period LIKE '[0-9][0-9][0-9][0-9]/[0-9][0-9][0-9][0-9]'"));
-            modelBuilder.Entity<Season>().Property(s => s.Period).HasMaxLength(9);
+            modelBuilder.Entity<Season>().Property(s => s.Period).IsRequired().HasMaxLength(9);
 
             BasketballSeeder.Seed(modelBuilder);
         }
