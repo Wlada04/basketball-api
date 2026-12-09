@@ -34,15 +34,20 @@ namespace RestWebApi.ExceptionHandeling
                         g => g.Key,
                         g => g.Select(e => e.ErrorMessage).ToArray());
             }
+            else if (exception is AuthException authException)
+            {
+                problemDetails.Title = "Authentication failed";
+                problemDetails.Status = StatusCodes.Status401Unauthorized;
+                problemDetails.Detail = authException.Message;
+            }
             else
             {
                 problemDetails.Title = "Internal Server Error";
                 problemDetails.Status = StatusCodes.Status500InternalServerError;
                 problemDetails.Detail = "An unexpected error occurred.";
             }
-                
-            httpContext.Response.StatusCode = problemDetails.Status.Value;
-            await httpContext.Response.WriteAsJsonAsync(problemDetails, options: null, contentType: "application/problem+json", cancellationToken: cancellationToken);
+
+            await Results.Problem(problemDetails).ExecuteAsync(httpContext);
             return true;
         }
     }

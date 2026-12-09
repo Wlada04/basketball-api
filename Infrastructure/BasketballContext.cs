@@ -1,9 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Domain;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace Infrastructure
 {
-    public class BasketballContext:DbContext
+    public class BasketballContext : IdentityDbContext<User>
     {
         public DbSet<Arena> Arena { get; set; }
         public DbSet<Club> Club { get; set; }
@@ -18,6 +20,15 @@ namespace Infrastructure
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<User>().Property(u => u.FirstName).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<User>().Property(u => u.LastName).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<User>().Property(u => u.Email).IsRequired();
+            modelBuilder.Entity<User>().HasIndex(u => u.NormalizedEmail).IsUnique();
+
+            modelBuilder.Entity<IdentityUserRole<string>>().HasIndex(ur => ur.UserId).IsUnique();
+
             modelBuilder.Entity<Arena>().Property(a => a.Name).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<Arena>().Property(a => a.Country).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<Arena>().Property(a => a.City).IsRequired().HasMaxLength(50);

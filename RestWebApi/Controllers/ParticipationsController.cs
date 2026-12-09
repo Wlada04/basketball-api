@@ -1,7 +1,8 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using Application.Participations.Commands;
+﻿using Application.Participations.Commands;
 using Application.Participations.Queries;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 
 namespace RestWebApi.Controllers
@@ -16,6 +17,7 @@ namespace RestWebApi.Controllers
             this.sender = sender;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> CreateParticipation([FromBody] CreateParticipationCommand command, CancellationToken cancellationToken)
         {
@@ -23,6 +25,7 @@ namespace RestWebApi.Controllers
             return Created($"/api/participations/{command.SeasonId}/{command.ClubId}", null);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet]
         public async Task<IActionResult> GetParticipations(CancellationToken cancellationToken)
         {
@@ -30,6 +33,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet("{seasonId:int}/{clubId:int}")]
         public async Task<IActionResult> GetParticipationById([FromRoute] int seasonId, [FromRoute] int clubId, CancellationToken cancellationToken)
         {
@@ -43,6 +47,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{seasonId:int}/{clubId:int}")]
         public async Task<IActionResult> DeleteParticipation([FromRoute] int seasonId, [FromRoute] int clubId, CancellationToken cancellationToken)
         {

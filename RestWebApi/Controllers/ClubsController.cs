@@ -1,7 +1,8 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using Application.Clubs.Commands;
+﻿using Application.Clubs.Commands;
 using Application.Clubs.Queries;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 
 namespace RestWebApi.Controllers
@@ -16,6 +17,7 @@ namespace RestWebApi.Controllers
             this.sender = sender;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> CreateClub([FromBody] CreateClubCommand command, CancellationToken cancellationToken)
         {
@@ -23,13 +25,15 @@ namespace RestWebApi.Controllers
             return Created($"/api/clubs/{result}", result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet]
         public async Task<IActionResult> GetClubs(CancellationToken cancellationToken)
         {
-            var result = await sender.Send(new GetClubsQuery (), cancellationToken);
+            var result = await sender.Send(new GetClubsQuery(), cancellationToken);
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetClubById([FromRoute] int id, CancellationToken cancellationToken)
         {
@@ -42,6 +46,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{id:int}")]
         public async Task<IActionResult> UpdateClub([FromRoute] int id, [FromBody] UpdateClubCommand command, CancellationToken cancellationToken)
         {
@@ -51,6 +56,7 @@ namespace RestWebApi.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteClub([FromRoute] int id, CancellationToken cancellationToken)
         {

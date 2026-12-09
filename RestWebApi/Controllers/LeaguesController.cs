@@ -1,7 +1,8 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using Application.Leagues.Commands;
+﻿using Application.Leagues.Commands;
 using Application.Leagues.Queries;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 
 namespace RestWebApi.Controllers
@@ -16,6 +17,7 @@ namespace RestWebApi.Controllers
             this.sender = sender;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> CreateLeague([FromBody] CreateLeagueCommand command, CancellationToken cancellationToken)
         {
@@ -23,6 +25,7 @@ namespace RestWebApi.Controllers
             return Created($"/api/leagues/{result}", result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet]
         public async Task<IActionResult> GetLeagues(CancellationToken cancellationToken)
         {
@@ -30,6 +33,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetLeagueById([FromRoute] int id, CancellationToken cancellationToken)
         {
@@ -42,6 +46,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{id:int}")]
         public async Task<IActionResult> UpdateLeague([FromRoute] int id, [FromBody] UpdateLeagueCommand command, CancellationToken cancellationToken)
         {
@@ -51,6 +56,7 @@ namespace RestWebApi.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteLeague([FromRoute] int id, CancellationToken cancellationToken)
         {

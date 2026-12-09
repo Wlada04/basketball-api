@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Application.Arenas.Commands;
 using Application.Arenas.Queries;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace RestWebApi.Controllers
@@ -16,6 +17,7 @@ namespace RestWebApi.Controllers
             this.sender = sender;
         }
 
+        [Authorize(Roles ="Admin")]
         [HttpPost]
         public async Task<IActionResult> CreateArena([FromBody] CreateArenaCommand command, CancellationToken cancellationToken)
         {
@@ -23,6 +25,7 @@ namespace RestWebApi.Controllers
             return Created($"/api/arenas/{result}", result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet]
         public async Task<IActionResult> GetArenas(CancellationToken cancellationToken)
         {
@@ -30,6 +33,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetArenaById([FromRoute] int id, CancellationToken cancellationToken)
         {
@@ -42,6 +46,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{id:int}")]
         public async Task<IActionResult> UpdateArena([FromRoute] int id, [FromBody] UpdateArenaCommand command, CancellationToken cancellationToken)
         {
@@ -51,6 +56,7 @@ namespace RestWebApi.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteArena([FromRoute] int id, CancellationToken cancellationToken)
         {

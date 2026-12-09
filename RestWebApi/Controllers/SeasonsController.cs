@@ -1,7 +1,8 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using Application.Seasons.Commands;
+﻿using Application.Seasons.Commands;
 using Application.Seasons.Queries;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 
 namespace RestWebApi.Controllers
@@ -16,6 +17,7 @@ namespace RestWebApi.Controllers
             this.sender = sender;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> CreateSeason([FromBody] CreateSeasonCommand command, CancellationToken cancellationToken)
         {
@@ -23,6 +25,7 @@ namespace RestWebApi.Controllers
             return Created($"/api/seasons/{result}", result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet]
         public async Task<IActionResult> GetSeasons(CancellationToken cancellationToken)
         {
@@ -30,6 +33,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin,Reader")]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetSeasonById([FromRoute] int id, CancellationToken cancellationToken)
         {
@@ -42,6 +46,7 @@ namespace RestWebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteSeason([FromRoute] int id, CancellationToken cancellationToken)
         {
