@@ -1,7 +1,9 @@
-﻿using Infrastructure;
-using MediatR;
+﻿using Application.Exceptions;
 using Domain;
 using FluentValidation;
+using Infrastructure;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Clubs.Commands
 {
@@ -38,6 +40,10 @@ namespace Application.Clubs.Commands
             request.City = request.City?.Trim();
 
             await validator.ValidateAndThrowAsync(request, cancellationToken);
+
+            bool clubExists = await context.Club.AnyAsync(c => c.Name == request.Name, cancellationToken);
+            if (clubExists)
+                throw new ConflictException("Club with this name already exists.");
 
             Club club = new Club
             {

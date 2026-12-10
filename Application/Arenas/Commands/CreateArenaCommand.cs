@@ -2,6 +2,8 @@
 using Domain;
 using Infrastructure;
 using FluentValidation;
+using Microsoft.EntityFrameworkCore;
+using Application.Exceptions;
 
 
 namespace Application.Arenas.Commands
@@ -42,6 +44,11 @@ namespace Application.Arenas.Commands
             request.City = request.City?.Trim();
 
             await validator.ValidateAndThrowAsync(request, cancellationToken);
+
+            bool arenaExists = await context.Arena.AnyAsync(a => a.Name == request.Name, cancellationToken);
+            if (arenaExists)
+                throw new ConflictException("Arena with this name already exists.");
+
 
             Arena arena = new Arena
             {

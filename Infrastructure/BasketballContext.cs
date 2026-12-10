@@ -26,6 +26,7 @@ namespace Infrastructure
             modelBuilder.Entity<User>().Property(u => u.LastName).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<User>().Property(u => u.Email).IsRequired();
             modelBuilder.Entity<User>().HasIndex(u => u.NormalizedEmail).IsUnique();
+            modelBuilder.Entity<User>().Property(u => u.NormalizedEmail).IsRequired();
 
             modelBuilder.Entity<IdentityUserRole<string>>().HasIndex(ur => ur.UserId).IsUnique();
 
@@ -33,10 +34,12 @@ namespace Infrastructure
             modelBuilder.Entity<Arena>().Property(a => a.Country).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<Arena>().Property(a => a.City).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<Arena>().ToTable(t => t.HasCheckConstraint("CK_Arena_Capacity", "Capacity > 0"));
+            modelBuilder.Entity<Arena>().HasIndex(a => a.Name).IsUnique();
 
             modelBuilder.Entity<Club>().Property(c => c.Name).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<Club>().Property(c => c.Country).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<Club>().Property(c => c.City).IsRequired().HasMaxLength(50);
+            modelBuilder.Entity<Club>().HasIndex(c => c.Name).IsUnique();
 
 
             modelBuilder.Entity<Game>().HasOne(g => g.HomeClub).WithMany(c => c.HomeGames).HasForeignKey(g => g.HomeClubId).OnDelete(DeleteBehavior.Restrict);
@@ -50,6 +53,7 @@ namespace Infrastructure
             modelBuilder.Entity<League>().Property(l => l.Name).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<League>().Property(l => l.Region).IsRequired().HasMaxLength(50);
             modelBuilder.Entity<League>().ToTable(t => t.HasCheckConstraint("CK_League_MaxNumberOfClubs", "MaxNumberOfClubs >= 2"));
+            modelBuilder.Entity<League>().HasIndex(l => l.Name).IsUnique();
 
             modelBuilder.Entity<Participation>().HasKey(p => new { p.SeasonId, p.ClubId });
             modelBuilder.Entity<Participation>().ToTable(t => t.HasCheckConstraint("CK_Participation_Values", "Wins>=0 AND Losses>=0"));

@@ -2,6 +2,7 @@
 using Infrastructure;
 using MediatR;
 using Application.Exceptions;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Clubs.Commands
 {
@@ -46,6 +47,13 @@ namespace Application.Clubs.Commands
             var club = await context.Club.FindAsync([request.Id],cancellationToken);
             if (club is null)
                 throw new ClubNotFoundException(request.Id);
+
+            if (request.Name is not null)
+            {
+                bool clubExists = await context.Club.AnyAsync(c => c.Name == request.Name && c.Id != request.Id, cancellationToken);
+                if (clubExists)
+                    throw new ConflictException("Club with this name already exists.");
+            }
 
             club.Name = request.Name ?? club.Name;
             club.Country = request.Country ?? club.Country;

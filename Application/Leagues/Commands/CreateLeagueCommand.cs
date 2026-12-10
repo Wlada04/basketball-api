@@ -1,7 +1,9 @@
-﻿using Infrastructure;
-using MediatR;
+﻿using Application.Exceptions;
 using Domain;
 using FluentValidation;
+using Infrastructure;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Leagues.Commands
 {
@@ -18,7 +20,7 @@ namespace Application.Leagues.Commands
         {
             RuleFor(l => l.Name).Cascade(CascadeMode.Stop).NotNull().WithMessage("Name must be entered.").NotEmpty().WithMessage("Name cannot be empty string.").MaximumLength(50).WithMessage("Name cannot exceed 50 characters.");
             RuleFor(l => l.Region).Cascade(CascadeMode.Stop).NotNull().WithMessage("Region must be entered.").NotEmpty().WithMessage("Region cannot be empty string.").MaximumLength(50).WithMessage("Region cannot exceed 50 characters.");
-            RuleFor(l => l.MaxNumberOfClubs).Cascade(CascadeMode.Stop).NotNull().WithMessage("MaxNumberOfClubs must be entered").GreaterThanOrEqualTo(2).WithMessage("MaxNumberOfClubs must be greater or equal to 2.");
+            RuleFor(l => l.MaxNumberOfClubs).Cascade(CascadeMode.Stop).NotNull().WithMessage("MaxNumberOfClubs must be entered").GreaterThanOrEqualTo(2).WithMessage("MaxNumberOfClubs must be greater than or equal to 2.");
         }
     }
 
@@ -37,6 +39,10 @@ namespace Application.Leagues.Commands
             request.Region = request.Region?.Trim();
 
             await validator.ValidateAndThrowAsync(request, cancellationToken);
+
+            bool leagueExists = await context.League.AnyAsync(l => l.Name == request.Name, cancellationToken);
+            if (leagueExists)
+                throw new ConflictException("League with this name already exists.");
 
             League league = new League
             {

@@ -2,6 +2,7 @@
 using FluentValidation;
 using Infrastructure;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Arenas.Commands
 {
@@ -47,6 +48,13 @@ namespace Application.Arenas.Commands
             var arena = await context.Arena.FindAsync([request.Id], cancellationToken);
             if (arena is null)
                 throw new ArenaNotFoundException(request.Id);
+
+            if(request.Name is not null)
+            {
+                bool arenaExists = await context.Arena.AnyAsync(a => a.Name == request.Name && a.Id != request.Id, cancellationToken);
+                if (arenaExists)
+                    throw new ConflictException("Arena with this name already exists.");
+            }
 
             arena.Name = request.Name ?? arena.Name;
             arena.Country = request.Country ?? arena.Country;
