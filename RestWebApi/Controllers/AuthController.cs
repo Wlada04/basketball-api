@@ -22,5 +22,21 @@ namespace RestWebApi.Controllers
             var result = await sender.Send(command, cancellationToken);
             return Ok(result);
         }
+
+        [AllowAnonymous]
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] RegisterCommand command, CancellationToken cancellationToken)
+        {
+            await sender.Send(command, cancellationToken);
+            return Ok();
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPatch("role")]
+        public async Task<IActionResult> ChangeRole([FromBody] ChangeRoleCommand command, CancellationToken cancellationToken)
+        {
+            await sender.Send(command, cancellationToken);
+            return NoContent();
+        }
     }
 }
