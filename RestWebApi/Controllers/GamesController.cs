@@ -27,9 +27,9 @@ namespace RestWebApi.Controllers
 
         [Authorize(Roles = "Admin,Reader")]
         [HttpGet]
-        public async Task<IActionResult> GetGames(CancellationToken cancellationToken)
+        public async Task<IActionResult> GetGames([FromQuery] GetGamesQuery query,CancellationToken cancellationToken)
         {
-            var result = await sender.Send(new GetGamesQuery(), cancellationToken);
+            var result = await sender.Send(query, cancellationToken);
             return Ok(result);
         }
 
