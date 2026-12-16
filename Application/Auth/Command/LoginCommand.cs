@@ -3,10 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Domain;
 using Application.Exceptions;
-using System.Security.Claims;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
-using System.IdentityModel.Tokens.Jwt;
+using Infrastructure.Services;
 
 namespace Application.Auth.Command
 {
@@ -29,9 +26,11 @@ namespace Application.Auth.Command
     {
         private readonly UserManager<User> userManager;
         private readonly IValidator<LoginCommand> validator;
-        public LoginCommandHandler(UserManager<User> userManager, IValidator<LoginCommand> validator) {
+        private readonly IJwtService jwtService;
+        public LoginCommandHandler(UserManager<User> userManager, IValidator<LoginCommand> validator, IJwtService jwtService) {
             this.userManager = userManager;
             this.validator = validator;
+            this.jwtService = jwtService;
         }
         public async Task<string> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
@@ -47,19 +46,7 @@ namespace Application.Auth.Command
 
             var userRoles = await userManager.GetRolesAsync(user);
 
-            var claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.Name, user.UserName!),
-                new Claim(ClaimTypes.Role, userRoles[0])
-            };
-
-            var credentials = new SigningCredentials(
-                new SymmetricSecurityKey(Encoding.UTF8.GetBytes("dasoici9df931021nkmnsdsapdpas21aspadssd2112i34kg"))
-                    , SecurityAlgorithms.HmacSha256);
-
-            var token = new JwtSecurityToken(claims: claims, signingCredentials: credentials);
-
-            return new JwtSecurityTokenHandler().WriteToken(token);
+            return jwtService.GenerateToken(user.UserName!, userRoles[0]);
         }
     }
 }

@@ -13,9 +13,8 @@ namespace Infrastructure
         public DbSet<League> League { get; set; }
         public DbSet<Participation> Participation { get; set; }
         public DbSet<Season> Season { get; set; }
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public BasketballContext(DbContextOptions<BasketballContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer(@"Data Source=(localdb)\MSSQLLocalDB; Initial Catalog=Basketball; Integrated Security=True;");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
